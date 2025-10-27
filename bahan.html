@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Bahan Ajar UT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+<div class="judul">Pemesan Bahan Ajar UT</div>
+<nav class="menu">
+<a href="bahan.html" class="active">Bahan Ajar</a>
+<a href="histori.html">Histori / Tracking</a>
+<button id="logoutBtn">Logout</button>
+</nav>
+</header>
+
+<main class="container" id="bahanList"></main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+if(!isLoggedIn()) location.href='index.html';
+document.getElementById('logoutBtn').addEventListener('click',()=>{
+  logout();
+  location.href='index.html';
+});
+renderBahanKartu();
+</script>
+</body>
+</html>

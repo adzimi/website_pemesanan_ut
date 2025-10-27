@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histori & Tracking UT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+<div class="judul">Pemesan Bahan Ajar UT</div>
+<nav class="menu">
+<a href="bahan.html">Bahan Ajar</a>
+<a href="histori.html" class="active">Histori / Tracking</a>
+<button id="logoutBtn">Logout</button>
+</nav>
+</header>
+
+<main>
+<h2 style="margin-left:20px;">Histori Transaksi & Progress Pengiriman</h2>
+<input type="text" id="searchDO" placeholder="Cari DO atau Nama Buku..." style="margin-left:20px;">
+
+<div id="historiList"></div>
+<div id="rekapContainer"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+if(!isLoggedIn()) location.href='index.html';
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  logout();
+  location.href='index.html';
+});
+
+// Search DO / Nama Buku
+document.getElementById('searchDO').addEventListener('input', function(){
+    const keyword = this.value.trim();
+    renderHistori(keyword);
+});
+
+renderHistori();
+tampilRekap();
+renderLaporanProgress();
+</script>
+</main>
+</body>
+</html>
